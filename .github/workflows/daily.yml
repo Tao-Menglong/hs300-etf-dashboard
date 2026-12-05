@@ -1,0 +1,39 @@
+name: 每日更新沪深300ETF穿透率数据
+
+# 北京时间工作日 18:30（UTC 10:30）自动运行；逢非交易日脚本会自动判定为"无新数据"并跳过。
+# 公开仓库的 GitHub Actions 属于免费额度，无需服务器、无需保持个人电脑开机。
+on:
+  schedule:
+    - cron: '30 10 * * 1-5'
+  workflow_dispatch:   # 支持手动触发与失败补跑
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 获取数据、校验并计算
+        run: python scripts/update_data.py
+
+      - name: 提交历史记录（有变化才提交）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json assets/data.js
+          if git diff --cached --quiet; then
+            echo "无新数据，跳过提交"
+          else
+            git commit -m "chore: 更新穿透率历史数据"
+            git push
+          fi
