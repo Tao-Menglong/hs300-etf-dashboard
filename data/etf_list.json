@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "name": "沪深300ETF穿透率看板",
+    "metric_name": "规模口径穿透率",
+    "formula": "纳入ETF场内市值合计 ÷ 当日沪深300指数自由流通市值 × 100%",
+    "size_basis": "最新基金份额 × 当日收盘价（场内市值口径）",
+    "denominator_desc": "中证指数官网 沪深300(000300) 指数自由流通市值 calMkvSum，单位：亿元",
+    "numerator_desc": "腾讯公开行情接口 qt.gtimg.cn 的基金总市值字段，单位：亿元；等价于 最新份额 × 当日收盘价",
+    "target_days": 30,
+    "caveat": "本指标为规模口径穿透率，衡量ETF规模相对指数自由流通市值的比例，不等于按ETF实际成分股持仓逐股计算的持股穿透率。",
+    "history_policy": "仅使用中证官方实际披露的指数自由流通市值，不做历史估算回填。官网接口只返回最新值，故历史数据点随每个交易日逐步积累，直至达到30个。",
+    "scope_rule": "跟踪沪深300指数(000300)的境内被动指数型ETF；排除指数增强ETF、ETF联接基金，以及沪深300ESG/成长等其他300系列指数产品。名单按历史时点确定，新上市产品自数据有效之日起加入。",
+    "focus_note": "四只指定重点ETF为全部ETF的子集，两组结果不得相加。",
+    "sources": [
+      {"name": "中证指数官网（分母）", "url": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000300"},
+      {"name": "腾讯公开行情接口（分子）", "url": "https://qt.gtimg.cn/"}
+    ]
+  },
+  "focus_codes": ["510300", "510310", "510330", "159919"],
+  "etfs": [
+    {"code": "510300", "market": "sh", "company": "华泰柏瑞"},
+    {"code": "510310", "market": "sh", "company": "易方达"},
+    {"code": "510330", "market": "sh", "company": "华夏"},
+    {"code": "159919", "market": "sz", "company": "嘉实"},
+    {"code": "515330", "market": "sh", "company": "天弘"},
+    {"code": "510360", "market": "sh", "company": "广发"},
+    {"code": "510350", "market": "sh", "company": "工银瑞信"},
+    {"code": "515380", "market": "sh", "company": "泰康"},
+    {"code": "515390", "market": "sh", "company": "华安"},
+    {"code": "159673", "market": "sz", "company": "鹏华"},
+    {"code": "515660", "market": "sh", "company": "国联安"},
+    {"code": "159925", "market": "sz", "company": "南方"},
+    {"code": "159300", "market": "sz", "company": "富国"},
+    {"code": "510380", "market": "sh", "company": "国寿安保"},
+    {"code": "510320", "market": "sh", "company": "中金"},
+    {"code": "159330", "market": "sz", "company": "东方财富"},
+    {"code": "510370", "market": "sh", "company": "兴业"},
+    {"code": "510390", "market": "sh", "company": "平安"},
+    {"code": "515350", "market": "sh", "company": "民生加银"},
+    {"code": "563520", "market": "sh", "company": "永赢"},
+    {"code": "515310", "market": "sh", "company": "汇添富"},
+    {"code": "159393", "market": "sz", "company": "万家"},
+    {"code": "561930", "market": "sh", "company": "招商"},
+    {"code": "515360", "market": "sh", "company": "方正富邦"},
+    {"code": "515130", "market": "sh", "company": "博时"}
+  ]
+}
