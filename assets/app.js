@@ -80,7 +80,8 @@
       '<span><strong>' + have + ' / ' + TARGET + '</strong> 个有效交易日</span></div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct.toFixed(2) + '%"></div></div>' +
       '<div class="progress-tip">按确认的严格口径，仅使用中证官方实际披露的指数自由流通市值，' +
-      '不做历史估算回填；每个交易日收盘后自动增加 1 个真实数据点，直至 ' + TARGET + ' 日。</div>';
+      '不做历史估算回填；每个交易日收盘后自动增加 1 个真实数据点。全部历史永久保留，' +
+      '趋势图可切换近30日、近90日、近一年或全部历史。</div>';
   }
 
   /* ---------- 状态提示 ---------- */
@@ -153,6 +154,29 @@
 
   /* ---------- 趋势图 ---------- */
   var currentView = 'total';
+  var currentRange = '30';
+  var RANGE_LABELS = {
+    '30': '近30个交易日',
+    '90': '近90个交易日',
+    '250': '近一年（约250个交易日）',
+    'all': '全部历史'
+  };
+
+  function chartDays() {
+    if (currentRange === 'all') return days.slice();
+    var count = Number(currentRange);
+    return days.slice(Math.max(0, days.length - count));
+  }
+
+  function updateRangeButtons() {
+    var seg = document.getElementById('rangeSwitch');
+    Array.prototype.forEach.call(seg.querySelectorAll('button[data-range]'), function (b) {
+      var active = b.getAttribute('data-range') === currentRange;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   function seriesFor(view) {
     if (view === 'total') {
       return [
@@ -171,6 +195,9 @@
   }
 
   function renderChart() {
+    var visibleDays = chartDays();
+    document.getElementById('chartTitle').textContent = RANGE_LABELS[currentRange] + '趋势';
+    updateRangeButtons();
     var wrap = document.getElementById('chartWrap');
     var W = Math.max(300, wrap.clientWidth || 320);
     var narrow = W < 560;
@@ -182,7 +209,7 @@
 
     var series = seriesFor(currentView);
     var vals = [];
-    days.forEach(function (d) {
+    visibleDays.forEach(function (d) {
       series.forEach(function (s) { var v = s.get(d); if (v !== null && !isNaN(v)) vals.push(v); });
     });
     if (!vals.length) vals = [0, 1];
@@ -191,7 +218,7 @@
     if (span < 0.02) { var mid = (vmax + vmin) / 2; vmin = mid - 0.02; vmax = mid + 0.02; span = vmax - vmin; }
     vmin -= span * 0.22; vmax += span * 0.22; span = vmax - vmin;
 
-    var n = days.length;
+    var n = visibleDays.length;
     function X(i) { return padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1)); }
     function Y(v) { return padT + (vmax - v) / span * (H - padT - padB); }
 
@@ -211,7 +238,7 @@
 
     // X 轴标签
     var step = Math.max(1, Math.ceil(n / (narrow ? 5 : 9)));
-    days.forEach(function (d, i) {
+    visibleDays.forEach(function (d, i) {
       if (i % step !== 0 && i !== n - 1) return;
       out.push('<text class="axis-text" x="' + X(i).toFixed(1) + '" y="' + (H - padB + 17) +
         '" text-anchor="middle">' + shortDate(d.date) + '</text>');
@@ -220,7 +247,7 @@
     // 折线与点
     series.forEach(function (s, si) {
       var pts = [];
-      days.forEach(function (d, i) {
+      visibleDays.forEach(function (d, i) {
         var v = s.get(d);
         if (v === null || isNaN(v)) return;
         pts.push({ x: X(i), y: Y(v), i: i, v: v });
@@ -230,7 +257,9 @@
         return (k === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
       }).join(' ');
       out.push('<path class="series-line" stroke="' + s.color + '" d="' + path + '"/>');
+      var dotStep = Math.max(1, Math.ceil(n / 160));
       pts.forEach(function (p) {
+        if (p.i % dotStep !== 0 && p.i !== n - 1) return;
         out.push('<circle class="series-dot" data-si="' + si + '" data-i="' + p.i +
           '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.6" fill="' + s.color + '"/>');
       });
@@ -244,20 +273,20 @@
     }).join('');
 
     document.getElementById('chartNote').textContent =
-      '当前共 ' + n + ' 个官方实际数据点' +
-      (n < TARGET ? '（目标 ' + TARGET + ' 个，逐日累积中）' : '') +
-      '；点击或触摸数据点可查看当日明细。';
+      RANGE_LABELS[currentRange] + '：显示 ' + n + ' 个官方实际数据点；' +
+      '历史共 ' + days.length + ' 个交易日，全部永久保留，不做估算回填。' +
+      '点击或触摸数据点可查看当日明细。';
 
     // tooltip 绑定
     var tip = document.getElementById('tooltip');
     Array.prototype.forEach.call(svg.querySelectorAll('.series-dot'), function (dot) {
       dot.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        showTip(tip, days[Number(dot.getAttribute('data-i'))], series, dot, W);
+        showTip(tip, visibleDays[Number(dot.getAttribute('data-i'))], series, dot, W);
       });
       dot.addEventListener('touchstart', function (ev) {
         ev.stopPropagation();
-        showTip(tip, days[Number(dot.getAttribute('data-i'))], series, dot, W);
+        showTip(tip, visibleDays[Number(dot.getAttribute('data-i'))], series, dot, W);
       }, { passive: true });
     });
   }
@@ -377,7 +406,8 @@
           '<p style="margin-top:6px"><b>四只指定重点ETF</b>：' +
             focusCodes.map(function (c) { var e = etfOf(latest, c); return esc(c) + (e ? ' ' + esc(e.company) : ''); }).join('、') + '</p>' +
           '<p style="margin-top:6px"><b>严格规则</b>：分子与分母必须为同一交易日；缺失不按零处理；' +
-          '不使用估算值、不以旧数据冒充当日数据；每日保存原始数据、名单、计算结果与来源。</p>' +
+          '不使用估算值、不以旧数据冒充当日数据；每日保存原始数据、名单、计算结果与来源。' +
+          '全部历史永久保留、不按条数裁剪，趋势图可切换时间范围。</p>' +
           '<p style="margin-top:6px"><b>数据来源</b></p><ul>' + sources + '</ul>' +
         '</div>' +
       '</div>' +
@@ -388,7 +418,7 @@
           '<ol>' +
             '<li>把本项目全部文件放入一个<strong>公开 GitHub 仓库</strong>（免费）。</li>' +
             '<li>在仓库 Settings → Pages 选择从 <code>main</code> 分支根目录部署，即可获得手机、电脑都能打开的网址。</li>' +
-            '<li>仓库已内置 <code>.github/workflows/daily.yml</code>：北京时间每个工作日 18:30 自动运行，也可手动触发补跑。</li>' +
+            '<li>仓库已内置 <code>.github/workflows/daily.yml</code>：北京时间每个工作日 18:30 自动运行、20:30 补跑，也可手动触发。</li>' +
             '<li>定时任务执行 <code>scripts/update_data.py</code>：获取当日ETF行情与中证官方自由流通市值 → ' +
               '校验日期一致性与完整性 → 计算三个层次穿透率 → 追加保存历史并自动提交。</li>' +
             '<li>网页自动读取最新结果；数据未就绪或口径不一致时拒绝写入，页面显示"尚未更新"或"数据不完整"。</li>' +
@@ -413,6 +443,15 @@
       Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) {
         x.classList.toggle('active', x === b);
       });
+      document.getElementById('tooltip').hidden = true;
+      renderChart();
+    });
+
+    var rangeSeg = document.getElementById('rangeSwitch');
+    rangeSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-range]');
+      if (!b) return;
+      currentRange = b.getAttribute('data-range');
       document.getElementById('tooltip').hidden = true;
       renderChart();
     });

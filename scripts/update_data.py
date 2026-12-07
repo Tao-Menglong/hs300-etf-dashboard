@@ -236,7 +236,7 @@ def main():
 
     h["days"] = [d for d in h["days"] if d["date"] != day["date"]]
     h["days"].append(day)
-    h["days"] = h["days"][-400:]  # 保留充足历史
+    # 永久保留全部历史，不裁剪旧交易日；页面展示范围由前端单独控制。
     save_history(h)
 
     print(f"完成：{day['date']}  全部={day['total_ratio_pct']:.4f}%  "
