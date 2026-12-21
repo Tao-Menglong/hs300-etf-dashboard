@@ -28,7 +28,7 @@
     "510330",
     "159919"
   ],
-  "updated_at": "2026-12-19 00:23:58 GMT+8",
+  "updated_at": "2026-12-22 00:08:44 GMT+8",
   "days": [
     {
       "date": "2026-11-27",
@@ -3252,6 +3252,275 @@
           "company": "博时",
           "close": 1.349,
           "nav": 1.349,
+          "shares_yi": 1.1246,
+          "mktcap_yi": 1.52,
+          "ratio_pct": 0.000653
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "index_close": 3987.46,
+      "denominator_yi": 232732.41,
+      "denominator_source": "中证指数官网 index-feature/000300 接口 calMkvSum（亿元）",
+      "denominator_status": "official_api",
+      "numerator_source": "腾讯公开行情接口 qt.gtimg.cn（收盘后）",
+      "etf_count": 25,
+      "etf_expected": 25,
+      "missing_codes": [],
+      "data_status": "complete",
+      "total_mktcap_yi": 6306.39,
+      "total_ratio_pct": 2.709717,
+      "focus_mktcap_yi": 5843.04,
+      "focus_ratio_pct": 2.510626,
+      "focus_share_pct": 92.6527,
+      "etfs": [
+        {
+          "code": "510300",
+          "name": "沪深300ETF华泰柏瑞",
+          "company": "华泰柏瑞",
+          "close": 4.065,
+          "nav": 4.0643,
+          "shares_yi": 642.8659,
+          "mktcap_yi": 2613.25,
+          "ratio_pct": 1.122856
+        },
+        {
+          "code": "510310",
+          "name": "沪深300ETF易方达",
+          "company": "易方达",
+          "close": 3.952,
+          "nav": 3.9518,
+          "shares_yi": 336.9664,
+          "mktcap_yi": 1331.69,
+          "ratio_pct": 0.572198
+        },
+        {
+          "code": "510330",
+          "name": "沪深300ETF华夏",
+          "company": "华夏",
+          "close": 4.24,
+          "nav": 4.2431,
+          "shares_yi": 234.1915,
+          "mktcap_yi": 992.97,
+          "ratio_pct": 0.426657
+        },
+        {
+          "code": "159919",
+          "name": "沪深300ETF嘉实",
+          "company": "嘉实",
+          "close": 4.247,
+          "nav": 4.2456,
+          "shares_yi": 213.1222,
+          "mktcap_yi": 905.13,
+          "ratio_pct": 0.388914
+        },
+        {
+          "code": "515330",
+          "name": "沪深300ETF天弘",
+          "company": "天弘",
+          "close": 1.167,
+          "nav": 1.1675,
+          "shares_yi": 100.8271,
+          "mktcap_yi": 117.67,
+          "ratio_pct": 0.05056
+        },
+        {
+          "code": "510360",
+          "name": "沪深300ETF广发",
+          "company": "广发",
+          "close": 1.555,
+          "nav": 1.5552,
+          "shares_yi": 30.6838,
+          "mktcap_yi": 47.71,
+          "ratio_pct": 0.0205
+        },
+        {
+          "code": "510350",
+          "name": "沪深300ETF工银",
+          "company": "工银瑞信",
+          "close": 4.281,
+          "nav": 4.2804,
+          "shares_yi": 9.0191,
+          "mktcap_yi": 38.61,
+          "ratio_pct": 0.01659
+        },
+        {
+          "code": "515380",
+          "name": "沪深300ETF泰康",
+          "company": "泰康",
+          "close": 4.731,
+          "nav": 4.7288,
+          "shares_yi": 7.804,
+          "mktcap_yi": 36.92,
+          "ratio_pct": 0.015864
+        },
+        {
+          "code": "515390",
+          "name": "沪深300ETF华安",
+          "company": "华安",
+          "close": 1.187,
+          "nav": 1.1869,
+          "shares_yi": 31.6668,
+          "mktcap_yi": 37.59,
+          "ratio_pct": 0.016152
+        },
+        {
+          "code": "159673",
+          "name": "沪深300ETF鹏华",
+          "company": "鹏华",
+          "close": 1.122,
+          "nav": 1.1239,
+          "shares_yi": 27.8553,
+          "mktcap_yi": 31.25,
+          "ratio_pct": 0.013427
+        },
+        {
+          "code": "515660",
+          "name": "沪深300ETF国联安",
+          "company": "国联安",
+          "close": 5.094,
+          "nav": 5.1002,
+          "shares_yi": 5.9379,
+          "mktcap_yi": 30.25,
+          "ratio_pct": 0.012998
+        },
+        {
+          "code": "159925",
+          "name": "沪深300ETF南方",
+          "company": "南方",
+          "close": 3.996,
+          "nav": 3.9985,
+          "shares_yi": 8.3912,
+          "mktcap_yi": 33.53,
+          "ratio_pct": 0.014407
+        },
+        {
+          "code": "159300",
+          "name": "沪深300ETF富国",
+          "company": "富国",
+          "close": 4.36,
+          "nav": 4.364,
+          "shares_yi": 5.9856,
+          "mktcap_yi": 26.1,
+          "ratio_pct": 0.011215
+        },
+        {
+          "code": "510380",
+          "name": "沪深300ETF国寿",
+          "company": "国寿安保",
+          "close": 1.215,
+          "nav": 1.2152,
+          "shares_yi": 10.148,
+          "mktcap_yi": 12.33,
+          "ratio_pct": 0.005298
+        },
+        {
+          "code": "510320",
+          "name": "沪深300ETF中金",
+          "company": "中金",
+          "close": 1.096,
+          "nav": 1.0962,
+          "shares_yi": 9.0107,
+          "mktcap_yi": 9.88,
+          "ratio_pct": 0.004245
+        },
+        {
+          "code": "159330",
+          "name": "沪深300ETF东财",
+          "company": "东方财富",
+          "close": 1.257,
+          "nav": 1.2578,
+          "shares_yi": 7.258,
+          "mktcap_yi": 9.12,
+          "ratio_pct": 0.003919
+        },
+        {
+          "code": "510370",
+          "name": "沪深300ETF兴业",
+          "company": "兴业",
+          "close": 0.899,
+          "nav": 0.8989,
+          "shares_yi": 0.9626,
+          "mktcap_yi": 0.87,
+          "ratio_pct": 0.000374
+        },
+        {
+          "code": "510390",
+          "name": "沪深300ETF平安",
+          "company": "平安",
+          "close": 4.626,
+          "nav": 4.623,
+          "shares_yi": 1.9775,
+          "mktcap_yi": 9.15,
+          "ratio_pct": 0.003932
+        },
+        {
+          "code": "515350",
+          "name": "沪深300ETF民生加银",
+          "company": "民生加银",
+          "close": 5.463,
+          "nav": 5.462,
+          "shares_yi": 0.126,
+          "mktcap_yi": 0.69,
+          "ratio_pct": 0.000296
+        },
+        {
+          "code": "563520",
+          "name": "沪深300ETF永赢",
+          "company": "永赢",
+          "close": 1.046,
+          "nav": 1.0456,
+          "shares_yi": 5.3506,
+          "mktcap_yi": 5.6,
+          "ratio_pct": 0.002406
+        },
+        {
+          "code": "515310",
+          "name": "沪深300ETF汇添富",
+          "company": "汇添富",
+          "close": 1.214,
+          "nav": 1.2117,
+          "shares_yi": 4.1261,
+          "mktcap_yi": 5.01,
+          "ratio_pct": 0.002153
+        },
+        {
+          "code": "159393",
+          "name": "沪深300ETF万家",
+          "company": "万家",
+          "close": 4.332,
+          "nav": 4.3376,
+          "shares_yi": 0.9785,
+          "mktcap_yi": 4.24,
+          "ratio_pct": 0.001822
+        },
+        {
+          "code": "561930",
+          "name": "沪深300ETF招商",
+          "company": "招商",
+          "close": 1.377,
+          "nav": 1.3776,
+          "shares_yi": 2.2626,
+          "mktcap_yi": 3.12,
+          "ratio_pct": 0.001341
+        },
+        {
+          "code": "515360",
+          "name": "沪深300ETF方正富邦",
+          "company": "方正富邦",
+          "close": 5.944,
+          "nav": 5.9439,
+          "shares_yi": 0.3678,
+          "mktcap_yi": 2.19,
+          "ratio_pct": 0.000941
+        },
+        {
+          "code": "515130",
+          "name": "沪深300ETF博时",
+          "company": "博时",
+          "close": 1.348,
+          "nav": 1.3465,
           "shares_yi": 1.1246,
           "mktcap_yi": 1.52,
           "ratio_pct": 0.000653
