@@ -28,7 +28,7 @@
     "510330",
     "159919"
   ],
-  "updated_at": "2026-12-30 21:48:42 GMT+8",
+  "updated_at": "2026-12-31 01:50:18 GMT+8",
   "days": [
     {
       "date": "2026-11-27",
@@ -5152,11 +5152,11 @@
       "etf_expected": 25,
       "missing_codes": [],
       "data_status": "complete",
-      "total_mktcap_yi": 6647.14,
-      "total_ratio_pct": 2.881855,
-      "focus_mktcap_yi": 6170.98,
-      "focus_ratio_pct": 2.675417,
-      "focus_share_pct": 92.8366,
+      "total_mktcap_yi": 6663.41,
+      "total_ratio_pct": 2.888909,
+      "focus_mktcap_yi": 6175.57,
+      "focus_ratio_pct": 2.677407,
+      "focus_share_pct": 92.6788,
       "etfs": [
         {
           "code": "510300",
@@ -5164,9 +5164,9 @@
           "company": "华泰柏瑞",
           "close": 4.032,
           "nav": 4.0295,
-          "shares_yi": 681.5029,
-          "mktcap_yi": 2747.82,
-          "ratio_pct": 1.191312
+          "shares_yi": 682.4119,
+          "mktcap_yi": 2751.48,
+          "ratio_pct": 1.192899
         },
         {
           "code": "510310",
@@ -5174,9 +5174,9 @@
           "company": "易方达",
           "close": 3.917,
           "nav": 3.9206,
-          "shares_yi": 378.3214,
-          "mktcap_yi": 1481.89,
-          "ratio_pct": 0.642471
+          "shares_yi": 378.5014,
+          "mktcap_yi": 1482.59,
+          "ratio_pct": 0.642774
         },
         {
           "code": "510330",
@@ -5184,9 +5184,9 @@
           "company": "华夏",
           "close": 4.202,
           "nav": 4.2066,
-          "shares_yi": 251.4265,
-          "mktcap_yi": 1056.49,
-          "ratio_pct": 0.458039
+          "shares_yi": 251.4805,
+          "mktcap_yi": 1056.72,
+          "ratio_pct": 0.458139
         },
         {
           "code": "159919",
@@ -5204,9 +5204,9 @@
           "company": "天弘",
           "close": 1.155,
           "nav": 1.157,
-          "shares_yi": 103.0171,
-          "mktcap_yi": 118.98,
-          "ratio_pct": 0.051584
+          "shares_yi": 102.7771,
+          "mktcap_yi": 118.71,
+          "ratio_pct": 0.051466
         },
         {
           "code": "510360",
@@ -5214,9 +5214,9 @@
           "company": "广发",
           "close": 1.541,
           "nav": 1.5397,
-          "shares_yi": 32.3938,
-          "mktcap_yi": 49.92,
-          "ratio_pct": 0.021643
+          "shares_yi": 33.1738,
+          "mktcap_yi": 51.12,
+          "ratio_pct": 0.022163
         },
         {
           "code": "510350",
@@ -5224,9 +5224,9 @@
           "company": "工银瑞信",
           "close": 4.246,
           "nav": 4.2435,
-          "shares_yi": 9.0551,
-          "mktcap_yi": 38.45,
-          "ratio_pct": 0.01667
+          "shares_yi": 9.2441,
+          "mktcap_yi": 39.25,
+          "ratio_pct": 0.017017
         },
         {
           "code": "515380",
@@ -5234,9 +5234,9 @@
           "company": "泰康",
           "close": 4.683,
           "nav": 4.6838,
-          "shares_yi": 7.552,
-          "mktcap_yi": 35.37,
-          "ratio_pct": 0.015335
+          "shares_yi": 7.39,
+          "mktcap_yi": 34.61,
+          "ratio_pct": 0.015005
         },
         {
           "code": "515390",
@@ -5244,9 +5244,9 @@
           "company": "华安",
           "close": 1.178,
           "nav": 1.1753,
-          "shares_yi": 38.3868,
-          "mktcap_yi": 45.22,
-          "ratio_pct": 0.019605
+          "shares_yi": 44.3468,
+          "mktcap_yi": 52.24,
+          "ratio_pct": 0.022649
         },
         {
           "code": "159673",
@@ -5264,9 +5264,9 @@
           "company": "国联安",
           "close": 5.043,
           "nav": 5.0467,
-          "shares_yi": 6.6309,
-          "mktcap_yi": 33.44,
-          "ratio_pct": 0.014498
+          "shares_yi": 7.0359,
+          "mktcap_yi": 35.48,
+          "ratio_pct": 0.015382
         },
         {
           "code": "159925",
@@ -5304,9 +5304,9 @@
           "company": "中金",
           "close": 1.085,
           "nav": 1.0872,
-          "shares_yi": 10.8107,
-          "mktcap_yi": 11.73,
-          "ratio_pct": 0.005086
+          "shares_yi": 11.8607,
+          "mktcap_yi": 12.87,
+          "ratio_pct": 0.00558
         },
         {
           "code": "159330",
@@ -5334,9 +5334,9 @@
           "company": "平安",
           "close": 4.583,
           "nav": 4.5831,
-          "shares_yi": 2.8505,
-          "mktcap_yi": 13.06,
-          "ratio_pct": 0.005662
+          "shares_yi": 2.8685,
+          "mktcap_yi": 13.15,
+          "ratio_pct": 0.005701
         },
         {
           "code": "515350",
@@ -5354,9 +5354,9 @@
           "company": "永赢",
           "close": 1.038,
           "nav": 1.0369,
-          "shares_yi": 5.3506,
-          "mktcap_yi": 5.55,
-          "ratio_pct": 0.002406
+          "shares_yi": 5.3206,
+          "mktcap_yi": 5.52,
+          "ratio_pct": 0.002393
         },
         {
           "code": "515310",
@@ -5384,9 +5384,9 @@
           "company": "招商",
           "close": 1.365,
           "nav": 1.3654,
-          "shares_yi": 2.2626,
-          "mktcap_yi": 3.09,
-          "ratio_pct": 0.00134
+          "shares_yi": 2.5926,
+          "mktcap_yi": 3.54,
+          "ratio_pct": 0.001535
         },
         {
           "code": "515360",
